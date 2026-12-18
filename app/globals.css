@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+
+  --color-cream: #fbf7f4;
+  --color-ink: #0f0f0f;
+  --color-pill: #ede9e6;
+  --color-ghost-cream: #ece8e4;
+  --color-ghost-dark: #232323;
+  --color-divider-dark: #262626;
+  --color-muted-cream: #5f5b57;
+  --color-muted-dark: #a3a3a3;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fbf7f4;
+  color: #0f0f0f;
+}
+
+/* Editorial h2 headline token */
+.headline-editorial {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-size: clamp(36px, 4.6vw, 66px);
+}
+
+/* Button press feedback */
+.btn-press {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Progressive scroll reveal: visible by default (no-JS safe) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 450ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+@media (hover: hover) {
+  .hover-zoom-img {
+    transition: transform 300ms var(--ease-out);
+  }
+  .group:hover .hover-zoom-img {
+    transform: scale(1.03);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-pending,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-press,
+  .hover-zoom-img {
+    transition: none !important;
+  }
 }

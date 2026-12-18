@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local AI skills and design screenshots (not part of the site)
+/.agents/
+/design-reference/
